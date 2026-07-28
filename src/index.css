@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+:root {
+  --cream: #F7F3EA;
+  --cream-dark: #EDE8DC;
+  --paper: #F0EAD8;
+  --ink: #14213D;
+  --ink-light: #2D4060;
+  --ink-muted: #6B7A8D;
+  --terracotta: #E5633F;
+  --terracotta-light: #F08060;
+  --terracotta-dark: #C4512F;
+  --sage: #4A7C59;
+  --sand: #8B7355;
+  --lavender: #9B7FA8;
+  --gold: #C9A84C;
+
+  /* Semantic */
+  --bg: var(--cream);
+  --bg-card: #FFFFFF;
+  --bg-surface: var(--paper);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-light);
+  --text-muted: var(--ink-muted);
+  --accent: var(--terracotta);
+  --accent-hover: var(--terracotta-dark);
+  --border: #D9D3C7;
+  --border-dashed: #C4BDB0;
+  --shadow-sm: 0 2px 8px rgba(20, 33, 61, 0.06);
+  --shadow-md: 0 4px 20px rgba(20, 33, 61, 0.1);
+  --shadow-lg: 0 8px 40px rgba(20, 33, 61, 0.15);
+  --shadow-hover: 0 12px 48px rgba(20, 33, 61, 0.18);
+}
+
+.dark {
+  --bg: #0D1117;
+  --bg-card: #161B22;
+  --bg-surface: #1C2430;
+  --text-primary: #EDE8DC;
+  --text-secondary: #B0BAC8;
+  --text-muted: #6B7A8D;
+  --border: #2D3748;
+  --border-dashed: #3D4B5C;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 12px 48px rgba(229, 99, 63, 0.15);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg);
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ─── Typography ────────────────────────────────────────────────────────── */
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+h1, h2 { font-family: 'Fraunces', Georgia, serif; }
+
+/* ─── Boarding Pass Card ────────────────────────────────────────────────── */
+.boarding-pass {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  position: relative;
+}
+
+.boarding-pass::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--accent);
+}
+
+/* Perforated dashed divider */
+.perforation {
+  border: none;
+  border-top: 2px dashed var(--border-dashed);
+  margin: 0;
+  position: relative;
+}
+
+.perforation::before,
+.perforation::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.perforation::before { left: -8px; }
+.perforation::after { right: -8px; }
+
+/* ─── Day Number Stamp ──────────────────────────────────────────────────── */
+.day-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: 3px solid rgba(255,255,255,0.3);
+  box-shadow: 0 2px 12px rgba(229, 99, 63, 0.4);
+  flex-shrink: 0;
+}
+
+/* ─── Route Line ────────────────────────────────────────────────────────── */
+.route-line {
+  position: relative;
+  padding-left: 28px;
+}
+
+.route-line::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--border-dashed) 0,
+    var(--border-dashed) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.route-stop {
+  position: relative;
+}
+
+.route-stop::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-card);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* ─── Shimmer skeleton ──────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface) 25%,
+    var(--border) 50%,
+    var(--bg-surface) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ─── Stop card ─────────────────────────────────────────────────────────── */
+.stop-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+.stop-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(229, 99, 63, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(229, 99, 63, 0.4);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+/* ─── Input ─────────────────────────────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: none;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(229, 99, 63, 0.12);
+}
+
+/* ─── Prompt chip ───────────────────────────────────────────────────────── */
+.prompt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.prompt-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(229, 99, 63, 0.06);
+}
+
+/* ─── Budget chart container ────────────────────────────────────────────── */
+.chart-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-dashed); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+/* ─── Category badge ────────────────────────────────────────────────────── */
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── Toast override ────────────────────────────────────────────────────── */
+.toaster-custom .go2072408551 {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Mobile sticky input ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sticky-input-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    z-index: 50;
+    box-shadow: 0 -4px 20px rgba(20, 33, 61, 0.1);
+  }
+}
+
+/* ─── Drag overlay ──────────────────────────────────────────────────────── */
+.drag-overlay {
+  opacity: 0.95;
+  transform: scale(1.02) rotate(1deg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ─── Keyboard focus ring ───────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
